@@ -137,7 +137,10 @@
     curl
     git
     kitty
-    google-chrome
+    swaylock
+    (google-chrome.override {
+      commandLineArgs = [ "--password-store=basic" ];
+    })
     fuzzel
     gnupg
     pinentry-curses
@@ -170,6 +173,8 @@
     pinentry-curses
     codex
     calibre
+    wireshark-cli
+    openssl
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -191,12 +196,13 @@
     recommendedServices.enable = true;
   };
   programs.zsh.enable = true;
+  security.pam.services.swaylock = {};
   services.greetd = {
     enable = true;
     settings = {
       default_session = {
-        command = "${config.programs.niri.package}/bin/niri-session";
-	user = "lynk";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd ${config.programs.niri.package}/bin/niri-session";
+        user = "greeter";
       };
     };
   };
@@ -231,11 +237,7 @@
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  networking.firewall.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
@@ -263,4 +265,3 @@
 
   networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
 }
-

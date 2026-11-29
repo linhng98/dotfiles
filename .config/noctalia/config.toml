@@ -129,6 +129,10 @@ brightness = false
 keyboard_backlight = false
 power_profile = false
 
+[lockscreen]
+enabled = false
+lock_before_suspend = false
+
 [shell.session]
 grid = false
 show_shortcuts = true
